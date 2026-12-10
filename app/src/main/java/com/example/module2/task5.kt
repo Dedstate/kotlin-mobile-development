@@ -25,17 +25,17 @@ fun CircleComponent(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(200.dp)
+            .height(100.dp)
             .background(Color.Gray),
         contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier
                 .fillMaxHeight()
-                .padding(vertical = 32.dp)
+                .padding(vertical = 16.dp)
                 .aspectRatio(1f)
                 .background(
-                    color = Color.Red,
+                    color = Color(0xFFFF5722),
                     shape = CircleShape
                 ),
             contentAlignment = Alignment.Center
