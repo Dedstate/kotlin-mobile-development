@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Module 2 — Part 1</string>
+    <string name="compose_description">Jetpack Compose — это современный набор инструментов
+        для создания пользовательского интерфейса (UI) на Android, разработанный Google.
+    </string>
+    <string name="button_text">Нажми на меня</string>
+    <string name="name">ТФ</string>
+</resources>
