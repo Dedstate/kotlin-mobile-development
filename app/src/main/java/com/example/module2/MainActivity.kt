@@ -10,6 +10,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.module2.ui.theme.Module2Theme
@@ -27,6 +28,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun ModuleScreen() {
     var screen by rememberSaveable { mutableIntStateOf(2) }
+    val stateHolder = rememberSaveableStateHolder()
     Scaffold { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             TabRow(selectedTabIndex = screen) {
@@ -46,7 +48,9 @@ fun ModuleScreen() {
                     ContactListColumn()
                     ContactRow()
                 }
-                2 -> WaterTracker(Modifier.weight(1f))
+                2 -> stateHolder.SaveableStateProvider("water_tracker") {
+                    WaterTracker(Modifier.weight(1f))
+                }
             }
         }
     }
