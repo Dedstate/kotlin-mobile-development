@@ -1,26 +1,23 @@
 # Kotlin Mobile Development
 
-Практические задания модуля 2 на Kotlin и Jetpack Compose. Все задания находятся в ветке `main` в одном Gradle-проекте.
+A collection of Android coursework exercises using Kotlin and Jetpack Compose. Module 2 covers basic composables, layout, state, and UI testing in a single Gradle project.
 
-## Модули
+## Samples
 
-| Android-модуль | Задания | Содержание |
+| Module | Exercises | Topics |
 | --- | --- | --- |
 | [part1](part1/) | 1–5 | Hello, Preview, Text, Button, Box |
-| [part2](part2/) | 6–9 | Image, Column, Row, WaterTracker, UI-тесты |
+| [part2](part2/) | 6–9 | Image, Column, Row, WaterTracker, UI tests |
 
-Каждый модуль — самостоятельное Android-приложение с собственной MainActivity, ресурсами и идентификатором приложения. Оба приложения можно установить на одно устройство одновременно.
+Each module is a standalone Android application with its own activity, resources, and application ID. Both can be installed on the same device.
 
-## Запуск в Android Studio
+## Run in Android Studio
 
-1. Откройте корневую папку репозитория (ветка main).
-2. Дождитесь Gradle Sync.
-3. В списке конфигураций запуска выберите модуль `part1` или `part2`. Если конфигурация не создана автоматически, добавьте Android App через Run → Edit Configurations и выберите нужный модуль.
-4. Выберите эмулятор или устройство и нажмите Run.
+Open the repository root, allow Gradle to sync, and select the `part1` or `part2` run configuration. If needed, create an Android App configuration for the module. Choose an emulator or connected device and run the app.
 
-В `part1` задания 1–5 представлены на прокручиваемом экране; предпросмотры находятся в отдельных Kotlin-файлах. В `part2` задания 6–8 доступны во вкладках, а задание 9 — в androidTest.
+Part 1 presents exercises 1–5 on a scrollable screen. Part 2 presents exercises 6–8 in tabs; exercise 9 is implemented in the instrumented test source set.
 
-## Команды Gradle
+## Build and test
 
 ```bash
 ./gradlew :part1:assembleDebug :part2:assembleDebug
@@ -28,8 +25,6 @@
 ./gradlew :part2:connectedDebugAndroidTest
 ```
 
-Установка и инструментальные тесты требуют подключённого устройства или эмулятора. Используется исходная конфигурация Android SDK и Gradle.
+Installation and instrumented tests require a connected Android device or emulator. The original Android SDK and Gradle configuration is retained.
 
-## История
-
-Коммиты оформляются в стиле Conventional Commits. Ветки part1 и part2 сохранены для истории; переключаться на них больше не требуется.
+All exercises are available on `main`. The original part branches are retained for history.
