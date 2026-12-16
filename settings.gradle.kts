@@ -23,4 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "KotlinMobileDevelopment"
-include(":part1", ":part2")
+include(":module2:part1", ":module2:part2")
