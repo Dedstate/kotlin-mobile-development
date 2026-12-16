@@ -1,4 +1,4 @@
-# Module 3 — Part 3 (task 7)
+# Module 3 — Part 3 (tasks 7–8)
 
 TodoList implements Clean Architecture with Data, Domain and Presentation layers.
 
@@ -9,4 +9,11 @@ TodoList implements Clean Architecture with Data, Domain and Presentation layers
 
 The three original tasks are loaded from assets/todos.json. Toggling a checkbox updates the in-memory list and survives configuration changes through the ViewModel. Restarting the process reloads the original asset.
 
-Run configuration: module3.part3.
+## Tests
+
+```bash
+./gradlew :module3:part3:testDebugUnitTest
+./gradlew :module3:part3:connectedDebugAndroidTest
+```
+
+Two JVM tests exercise the real repository and domain use cases with a deterministic data source. Three instrumented Compose tests exercise the actual Activity: all JSON tasks, checkbox state, and List → Detail → List navigation. Run the latter on a connected device or emulator.
