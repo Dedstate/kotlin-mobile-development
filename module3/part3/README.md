@@ -20,7 +20,7 @@ com.example.todolist
 └── MainActivity.kt
 ```
 
-- **Clean Architecture:** the repository contract and use cases belong to Domain; Data implements the contract and declares a JSON source.
+- **Clean Architecture:** the repository contract and use cases belong to Domain; Data implements the contract and declares a JSON source. Task changes are exposed as `Flow<List<TodoItem>>` through `ObserveTodosUseCase`; writes use suspending functions.
 - **MVVM:** the ViewModel owns the UI state and receives UI actions.
 - **UDF:** UI actions go to the ViewModel; the read-only state flows back to the UI.
 
