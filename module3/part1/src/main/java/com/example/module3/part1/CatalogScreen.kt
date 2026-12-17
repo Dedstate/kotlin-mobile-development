@@ -1,5 +1,6 @@
 package com.example.module3.part1
 
+import android.content.res.Configuration
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -11,7 +12,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.module3.part1.ui.theme.CourseTheme
 
 data class CatalogItem(val title: String, val description: String, @DrawableRes val image: Int)
 
@@ -52,6 +55,29 @@ fun CatalogScreen(modifier: Modifier = Modifier) {
                     }
                 }
             }
+        }
+    }
+}
+
+@Preview(
+    name = "Light theme",
+    showBackground = true,
+    widthDp = 360,
+    heightDp = 800,
+    uiMode = Configuration.UI_MODE_NIGHT_NO
+)
+@Preview(
+    name = "Dark theme",
+    showBackground = true,
+    widthDp = 360,
+    heightDp = 800,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+private fun CatalogScreenPreview() {
+    CourseTheme {
+        Scaffold { padding ->
+            CatalogScreen(Modifier.padding(padding))
         }
     }
 }
