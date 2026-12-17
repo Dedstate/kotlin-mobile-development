@@ -1,28 +1,50 @@
-# Kotlin Mobile Development
+# Разработка мобильных приложений на Kotlin
 
-Android coursework using Kotlin and Jetpack Compose.
+С чего начинается Android-приложение? Для начала достаточно вывести на экран несколько строк текста. Добавим кнопку — и приложение уже сможет реагировать на действия пользователя. Добавим счётчик — и возникнет вопрос: где хранить его значение, чтобы оно не исчезло при повороте экрана?
 
-## Modules
+Так, постепенно усложняя первоначально простые примеры, мы придём к вопросам архитектуры приложения.
 
-| Application | Exercises | Topics |
-| --- | --- | --- |
-| [Module 2 · Part 1](module2/part1/) | 1–5 | Basic composables and layouts |
-| [Module 2 · Part 2](module2/part2/) | 6–9 | Image, Row, Column, state and UI tests |
-| [Module 3 · Part 1](module3/part1/) | 1–2 | LazyColumn, Material 3 theme, typography and shapes |
-| [Module 3 · Part 2](module3/part2/) | 3–6 | Activity lifecycle, ViewModel, navigation and adaptive UI |
-| [Module 3 · Part 3](module3/part3/) | 7 (8 omitted) | Clean Architecture, MVVM and UDF scaffold |
+В репозитории собраны практические задания курса по разработке мобильных приложений с использованием Kotlin и Jetpack Compose.
 
-All five parts are independent Android applications with distinct application IDs, sharing the root Gradle configuration.
+## Модуль 2. Основы пользовательского интерфейса
 
-## Run
+- **[Часть 1 — задания 1–5](module2/part1/).** Знакомимся с Compose, учимся отображать текст, размещать элементы на экране и обрабатывать нажатия кнопок.
+- **[Часть 2 — задания 6–9](module2/part2/).** Работаем с изображениями, компонуем элементы при помощи `Row` и `Column`, управляем состоянием интерфейса и знакомимся с инструментальными тестами.
 
-Open the repository root in Android Studio, sync Gradle and choose the desired app module in the run configuration. If needed, create an Android App configuration for its Gradle module.
+## Модуль 3. От интерфейса к архитектуре
 
-## Build and test
+- **[Часть 1 — задания 1–2](module3/part1/).** Создаём каталог планет. Разбираемся, как `LazyColumn` позволяет эффективно отображать длинные списки, а Material 3 — задавать единое оформление приложения.
+- **[Часть 2 — задания 3–6](module3/part2/).** Изучаем жизненный цикл Activity, сохранение состояния при помощи `ViewModel`, навигацию между экранами и адаптацию интерфейса к размерам окна.
+- **[Часть 3 — задание 7](module3/part3/).** Проектируем приложение для управления списком задач, используя принципы Clean Architecture, MVVM и UDF.
+
+## Зачем приложению архитектура?
+
+Пока приложение состоит из одного экрана и пары кнопок, весь его код вполне можно разместить в одном файле. Однако по мере развития приложения такой подход начинает создавать трудности: изменение одной части программы может неожиданно затронуть другую.
+
+Разделим ответственность между тремя слоями:
+
+- `presentation` — отображает состояние приложения и принимает действия пользователя;
+- `domain` — описывает предметную область и операции над её объектами;
+- `data` — отвечает за получение и хранение данных.
+
+При этом интерфейс следует принципу однонаправленного потока данных (UDF): пользователь совершает действие, `ViewModel` его обрабатывает, а интерфейс отображает обновлённое состояние.
+
+В третьей части модуля 3 эти принципы положены в основу архитектурной заготовки приложения.
+
+## Запуск
+
+Каждая часть модуля представляет собой самостоятельное Android-приложение. Все приложения используют общую конфигурацию Gradle.
+
+Для начала достаточно открыть корневую директорию репозитория в Android Studio и выбрать нужное приложение.
+
+Сборка всех приложений:
 
 ```bash
 ./gradlew assembleDebug
-./gradlew :module2:part2:connectedDebugAndroidTest
 ```
 
-Instrumented tests require a connected Android device or emulator. The existing SDK and Gradle configuration is retained. Each Module 3 part has its own demonstration notes.
+Запуск инструментальных тестов второго модуля на эмуляторе или подключённом устройстве:
+
+```bash
+./gradlew :module2:part2:connectedDebugAndroidTest
+```
