@@ -1,19 +1,29 @@
-# Module 3 — Part 3 (tasks 7–8)
+# Module 3 — Part 3 (task 7)
 
-TodoList implements Clean Architecture with Data, Domain and Presentation layers.
+TodoList architecture scaffold for Clean Architecture, MVVM and unidirectional data flow.
 
-- Data: JSON asset, DTO mapping and in-memory repository.
-- Domain: TodoItem, repository contract, GetTodosUseCase and ToggleTodoUseCase.
-- Presentation: ViewModel, list and detail screens, and reusable todo row.
-- Navigation: list and detail destinations; details receive only the task ID.
-
-The three original tasks are loaded from assets/todos.json. Toggling a checkbox updates the in-memory list and survives configuration changes through the ViewModel. Restarting the process reloads the original asset.
-
-## Tests
-
-```bash
-./gradlew :module3:part3:testDebugUnitTest
-./gradlew :module3:part3:connectedDebugAndroidTest
+```text
+com.example.todolist
+├── data
+│   ├── local/TodoJsonDataSource.kt
+│   ├── model/TodoItemDto.kt
+│   └── repository/TodoRepositoryImpl.kt
+├── domain
+│   ├── model/TodoItem.kt
+│   ├── repository/TodoRepository.kt
+│   └── usecase/
+├── presentation
+│   ├── ui/component/
+│   ├── ui/screen/
+│   └── viewmodel/
+├── navigation/TodoNavGraph.kt
+└── MainActivity.kt
 ```
 
-Two JVM tests exercise the real repository and domain use cases with a deterministic data source. Three instrumented Compose tests exercise the actual Activity: all JSON tasks, checkbox state, and List → Detail → List navigation. Run the latter on a connected device or emulator.
+- **Clean Architecture:** the repository contract and use cases belong to Domain; Data implements the contract and declares a JSON source.
+- **MVVM:** the ViewModel owns the UI state and receives UI actions.
+- **UDF:** UI actions go to the ViewModel; the read-only state flows back to the UI.
+
+The data source, repository operations and ViewModel action handling are intentionally unimplemented. Screens are placeholders. The sample JSON and navigation graph are included as structural references.
+
+Task 8 (unit and UI tests) is omitted under the revised coursework requirements.

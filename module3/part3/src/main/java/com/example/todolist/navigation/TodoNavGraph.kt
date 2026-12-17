@@ -19,7 +19,11 @@ fun TodoNavGraph(viewModel: TodoViewModel, modifier: Modifier = Modifier) {
     val navController = rememberNavController()
     NavHost(navController, startDestination = "list", modifier = modifier) {
         composable("list") {
-            TodoListScreen(state, { id -> navController.navigate("detail/$id") }, viewModel::toggle, viewModel::refresh)
+            TodoListScreen(
+                state = state,
+                onOpen = { id -> navController.navigate("detail/$id") },
+                onAction = viewModel::onAction
+            )
         }
         composable("detail/{id}", arguments = listOf(navArgument("id") { type = NavType.IntType })) { entry ->
             val id = entry.arguments?.getInt("id")

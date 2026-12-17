@@ -10,7 +10,7 @@ Android coursework using Kotlin and Jetpack Compose.
 | [Module 2 · Part 2](module2/part2/) | 6–9 | Image, Row, Column, state and UI tests |
 | [Module 3 · Part 1](module3/part1/) | 1–2 | LazyColumn, Material 3 theme, typography and shapes |
 | [Module 3 · Part 2](module3/part2/) | 3–6 | Activity lifecycle, ViewModel, navigation and adaptive UI |
-| [Module 3 · Part 3](module3/part3/) | 7–8 | Clean Architecture, JSON-backed TodoList and tests |
+| [Module 3 · Part 3](module3/part3/) | 7 (8 omitted) | Clean Architecture, MVVM and UDF scaffold |
 
 All five parts are independent Android applications with distinct application IDs, sharing the root Gradle configuration.
 
@@ -22,8 +22,6 @@ Open the repository root in Android Studio, sync Gradle and choose the desired a
 
 ```bash
 ./gradlew assembleDebug
-./gradlew :module3:part3:testDebugUnitTest
-./gradlew :module3:part3:connectedDebugAndroidTest
 ./gradlew :module2:part2:connectedDebugAndroidTest
 ```
 

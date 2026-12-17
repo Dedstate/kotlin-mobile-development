@@ -19,7 +19,7 @@ import com.example.todolist.presentation.viewmodel.TodoViewModel
 class MainActivity : ComponentActivity() {
     private val todoViewModel: TodoViewModel by viewModels {
         val source = TodoJsonDataSource(applicationContext)
-        val repository = TodoRepositoryImpl(source::getTodos)
+        val repository = TodoRepositoryImpl(source)
         TodoViewModel.Factory(GetTodosUseCase(repository), ToggleTodoUseCase(repository))
     }
 
