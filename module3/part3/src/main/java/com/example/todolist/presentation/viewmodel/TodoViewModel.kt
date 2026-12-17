@@ -1,7 +1,6 @@
 package com.example.todolist.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import com.example.todolist.domain.usecase.ObserveTodosUseCase
 import com.example.todolist.domain.usecase.ToggleTodoUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,16 +16,5 @@ class TodoViewModel(
 
     fun onAction(action: TodoAction) {
         TODO("Handle UI actions using the use cases and update the state")
-    }
-
-    class Factory(
-        private val observeTodos: ObserveTodosUseCase,
-        private val toggleTodo: ToggleTodoUseCase
-    ) : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            require(modelClass == TodoViewModel::class.java)
-            return TodoViewModel(observeTodos, toggleTodo) as T
-        }
     }
 }
